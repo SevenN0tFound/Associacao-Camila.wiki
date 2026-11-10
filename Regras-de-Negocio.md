@@ -48,3 +48,9 @@ Adequado à operação com custo zero (sem armazenamento de imagens no Firebase 
 
 - O responsável registra a justificativa em formato de texto pelo aplicativo (motivo e período).
 - A comprovação documental (atestado médico/declaração) é direcionada para apresentação física na secretaria ou encaminhada via canal oficial de WhatsApp, atualizando o status da falta no painel administrativo após validação.
+
+## 5. Mural de Avisos Comunitários
+
+- **Armazenamento:** Estruturado na coleção `notices` do Cloud Firestore, utilizando apenas dados textuais para preservar a gratuidade da infraestrutura.
+- **Permissões:** Perfis `ADMIN` e `PROFESSOR` têm acesso de escrita e exclusão; perfis `RESPONSAVEL` e alunos operam em modo somente leitura.
+- **Ordenação:** Exibição cronológica decrescente para garantir que avisos recentes fiquem sempre no topo.
