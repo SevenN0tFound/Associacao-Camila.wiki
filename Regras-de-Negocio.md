@@ -49,8 +49,9 @@ Adequado à operação com custo zero (sem armazenamento de imagens no Firebase 
 - O responsável registra a justificativa em formato de texto pelo aplicativo (motivo e período).
 - A comprovação documental (atestado médico/declaração) é direcionada para apresentação física na secretaria ou encaminhada via canal oficial de WhatsApp, atualizando o status da falta no painel administrativo após validação.
 
-## 5. Mural de Avisos Comunitários
+## 5. Programa de Voluntariado
 
-- **Armazenamento:** Estruturado na coleção `notices` do Cloud Firestore, utilizando apenas dados textuais para preservar a gratuidade da infraestrutura.
-- **Permissões:** Perfis `ADMIN` e `PROFESSOR` têm acesso de escrita e exclusão; perfis `RESPONSAVEL` e alunos operam em modo somente leitura.
-- **Ordenação:** Exibição cronológica decrescente para garantir que avisos recentes fiquem sempre no topo.
+- **Acesso Público:** A tela de cadastro opera sem exigência de autenticação prévia, permitindo que apoiadores da comunidade se inscrevam diretamente pela tela inicial.
+- **Armazenamento e Status:** As candidaturas são gravadas na coleção `volunteers` do Firestore com o status inicial `PENDENTE`.
+- **Triagem no Admin:** Somente usuários com permissão `ADMIN` têm acesso à listagem no menu lateral, podendo alternar o status do candidato entre `PENDENTE`, `CONTATADO` e `APROVADO`.
+
