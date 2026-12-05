@@ -55,3 +55,11 @@ Adequado à operação com custo zero (sem armazenamento de imagens no Firebase 
 - **Armazenamento e Status:** As candidaturas são gravadas na coleção `volunteers` do Firestore com o status inicial `PENDENTE`.
 - **Triagem no Admin:** Somente usuários com permissão `ADMIN` têm acesso à listagem no menu lateral, podendo alternar o status do candidato entre `PENDENTE`, `CONTATADO` e `APROVADO`.
 
+## 📊 Cadastro Único (CadÚnico Interno) e Cruzamento de Programas
+* **Contagem Única Sem Duplicidade:** Como um mesmo atendido ou núcleo familiar pode participar de múltiplos projetos simultaneamente, o módulo de indicadores realiza a desduplicação estrita por identificador único (`uid`) antes de contabilizar totais para compra de kits, cestas ou eventos.
+* **Cruzamento entre Frentes de Atendimento:** A coordenação pode cruzar dois programas (ex.: *SCFV* × *Famílias Fortes*) para visualizar participantes simultâneos, além de listar automaticamente famílias que recebem apenas *Cesta Básica* sem crianças matriculadas em oficinas (direcionando a busca ativa).
+
+## 🛡️ Controle de Inscrições e Restrição por Perfil (RBAC)
+* **Vínculo de Dependentes:** A associação entre responsável e dependente é permitida exclusivamente ao perfil `ADMIN`. Usuários com perfil `RESPONSAVEL` visualizam seus dependentes em modo somente leitura, preservando a integridade dos cadastros.
+* **Fluxo de Matrícula em Oficinas:** Oficinas possuem chave manual (`isRegistrationOpen`) e data limite opcional (`registrationDeadline`) para encerramento automático das vagas. Alunos realizam auto-inscrição direta, enquanto responsáveis selecionam quais dependentes desejam matricular.
+* **Relatório PDF Consolidado:** A exportação de frequência consolida todos os registros do período (tanto **Presenças** quanto **Faltas**), aplicando desduplicação por `studentId` para garantir precisão na prestação de contas.
